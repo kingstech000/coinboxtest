@@ -1,6 +1,6 @@
 import 'package:coinboxtest/constants/constants.dart';
 import 'package:coinboxtest/main.dart';
-import 'package:coinboxtest/screen/widgets/animated_toast_widget.dart';
+import 'package:coinboxtest/views/widgets/animated_toast_widget.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui';
 

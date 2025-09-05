@@ -1,16 +1,16 @@
 import 'dart:async';
-import 'package:coinboxtest/controller/conversion/conversion_state.dart';
+import 'package:coinboxtest/view_model/conversion_view_model/conversion_state.dart';
 import 'package:coinboxtest/core/repository/conversion_repository.dart';
 import 'package:coinboxtest/core/utils/toast_service.dart';
 import 'package:coinboxtest/model/currency_model.dart';
 import 'package:coinboxtest/model/exchange_rate_model.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class ConversionNotifier extends StateNotifier<ConversionState> {
+class ConversionViewModel extends StateNotifier<ConversionState> {
   final ConversionRepository _conversionRepository;
   final Ref? ref;
 
-  ConversionNotifier(this._conversionRepository, {this.ref})
+  ConversionViewModel(this._conversionRepository, {this.ref})
     : super(const ConversionState());
 
   Future<bool> convert({
@@ -44,11 +44,11 @@ class ConversionNotifier extends StateNotifier<ConversionState> {
   }
 }
 
-// Provider for ConsversionNotifier
-final conversionNotifierProvider =
-    StateNotifierProvider<ConversionNotifier, ConversionState>((ref) {
+// Provider for ConversionViewModel
+final conversionViewModel =
+    StateNotifierProvider<ConversionViewModel, ConversionState>((ref) {
       final conversionRepository = ref.watch(conversionRepositoryProvider);
-      return ConversionNotifier(conversionRepository, ref: ref);
+      return ConversionViewModel(conversionRepository, ref: ref);
     });
 
 // Provider for ConversionRepository

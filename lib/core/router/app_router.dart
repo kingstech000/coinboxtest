@@ -1,5 +1,5 @@
 import 'package:coinboxtest/core/router/route_constants.dart';
-import 'package:coinboxtest/screen/converter_screen.dart';
+import 'package:coinboxtest/views/converter_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';

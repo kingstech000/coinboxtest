@@ -1,7 +1,7 @@
 import 'package:coinboxtest/constants/constants.dart';
-import 'package:coinboxtest/controller/conversion/conversion_notifier.dart';
-import 'package:coinboxtest/controller/conversion/conversion_state.dart';
-import 'package:coinboxtest/screen/widgets/loading_widget.dart';
+import 'package:coinboxtest/view_model/conversion_view_model/conversion_view_model.dart';
+import 'package:coinboxtest/view_model/conversion_view_model/conversion_state.dart';
+import 'package:coinboxtest/views/widgets/loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -13,7 +13,7 @@ class SwapButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final conversionState = ref.watch(conversionNotifierProvider);
+    final conversionState = ref.watch(conversionViewModel);
     final bool isLoading = conversionState.status == ConversionStatus.loading;
     return GestureDetector(
       onTap: onTap,

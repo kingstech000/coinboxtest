@@ -5,11 +5,11 @@ import 'package:coinboxtest/core/utils/amount_formatter.dart';
 import 'package:coinboxtest/core/utils/currency_formatter.dart';
 import 'package:coinboxtest/core/utils/text.dart';
 import 'package:coinboxtest/model/currency_model.dart';
-import 'package:coinboxtest/screen/widgets/amount_input_field.dart';
-import 'package:coinboxtest/screen/widgets/currency_selector.dart';
-import 'package:coinboxtest/screen/widgets/swap_button.dart';
-import 'package:coinboxtest/controller/conversion/conversion_state.dart';
-import 'package:coinboxtest/controller/conversion/conversion_notifier.dart';
+import 'package:coinboxtest/views/widgets/amount_input_field.dart';
+import 'package:coinboxtest/views/widgets/currency_selector.dart';
+import 'package:coinboxtest/views/widgets/swap_button.dart';
+import 'package:coinboxtest/view_model/conversion_view_model/conversion_state.dart';
+import 'package:coinboxtest/view_model/conversion_view_model/conversion_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -96,7 +96,7 @@ class _CurrencyConverterScreenState
     }
 
     final success = await ref
-        .read(conversionNotifierProvider.notifier)
+        .read(conversionViewModel.notifier)
         .convert(
           fromCurrency: _fromCurrency,
           toCurrency: _toCurrency,
@@ -104,14 +104,14 @@ class _CurrencyConverterScreenState
         );
 
     if (success) {
-      final state = ref.read(conversionNotifierProvider);
+      final state = ref.read(conversionViewModel);
       _convertedController.text = state.convertedValue.toAmountWithDecimal();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final conversionState = ref.watch(conversionNotifierProvider);
+    final conversionState = ref.watch(conversionViewModel);
 
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,

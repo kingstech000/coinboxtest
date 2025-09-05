@@ -1,7 +1,7 @@
 import 'package:coinboxtest/constants/colors.dart';
 import 'package:coinboxtest/core/utils/text.dart';
 import 'package:coinboxtest/model/currency_model.dart';
-import 'package:coinboxtest/screen/widgets/currency_bottom_sheet.dart';
+import 'package:coinboxtest/views/widgets/currency_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
